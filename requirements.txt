@@ -1,0 +1,5 @@
+Flask>=2.2,<3
+PyMySQL>=1.1,<2
+pytest>=8,<9
+cryptography>=42,<45
+bandit>=1.7,<2

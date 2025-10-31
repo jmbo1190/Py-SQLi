@@ -1,0 +1,34 @@
+services:
+  db:
+    image: mysql:8
+    container_name: py-sqli-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpw}
+      MYSQL_DATABASE: ${MYSQL_DB:-py_sqli}
+      MYSQL_USER: ${MYSQL_USER:-pyuser}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-pysecret}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p${MYSQL_ROOT_PASSWORD:-rootpw}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    environment:
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:-dev-only-change-me}
+      MYSQL_HOST: db
+      MYSQL_PORT: 3306
+      MYSQL_USER: ${MYSQL_USER:-pyuser}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-pysecret}
+      MYSQL_DB: ${MYSQL_DB:-py_sqli}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "5050:5050"
+    # For iterative local development, uncomment the following to mount source
+    # volumes:
+    #   - .:/app

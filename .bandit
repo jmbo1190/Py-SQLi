@@ -1,0 +1,6 @@
+[bandit]
+# Exclude virtualenvs, caches, and non-source directories from scans
+exclude = .venv, venv, env, __pycache__, .pytest_cache, .mypy_cache, .git, *.egg-info, build, dist, node_modules, **/.ipynb_checkpoints
+
+# Default targets (can still override via CLI)
+targets = .

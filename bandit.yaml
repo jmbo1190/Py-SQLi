@@ -1,0 +1,15 @@
+exclude_dirs:
+  - .venv
+  - venv
+  - env
+  - __pycache__
+  - .pytest_cache
+  - .mypy_cache
+  - .git
+  - node_modules
+  - build
+  - dist
+  - '**/.ipynb_checkpoints'
+
+targets:
+  - .
